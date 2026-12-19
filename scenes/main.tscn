@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://sff8781h4k5p"]
 
+[ext_resource type="PackedScene" uid="uid://bp7ml3ytf1uep" path="res://scenes/player.tscn" id="1_o5qli"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sgp6g"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -22,6 +24,7 @@ transform = Transform3D(-0.8660254, -0.39130414, 0.31125736, 0, 0.62251467, 0.78
 shadow_enabled = true
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1627163197]
+use_collision = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2040189124]
 use_collision = true
@@ -48,5 +51,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8999999, 7.1812496, 4.5)
 radius = 1.1
 height = 13.4625
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1548396977]
-transform = Transform3D(1, 0, 0, 0, 0.93969256, 0.34202015, 0, -0.34202015, 0.93969256, 0, 32.3, 39.300003)
+[node name="CharacterBody3D" parent="." unique_id=1249385752 instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8918905, 4.5124736)
+_camera_mode = 1
