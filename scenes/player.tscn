@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bp7ml3ytf1uep"]
+
+[ext_resource type="Script" uid="uid://qgj3vsfrbqqd" path="res://scripts/player.gd" id="1_3vyb7"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_eae6q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rh3xb"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_eae6q"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_eae6q"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1249385752]
+script = ExtResource("1_3vyb7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1175107959]
+mesh = SubResource("CapsuleMesh_eae6q")
+surface_material_override/0 = SubResource("StandardMaterial3D_rh3xb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=119296825]
+shape = SubResource("CapsuleShape3D_eae6q")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=646301537]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.7660444, 0.6427875, 0, -0.6427875, 0.7660444, 0, 0.5, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=660394546]
+shape = SubResource("SphereShape3D_eae6q")
+spring_length = 10.0
+
+[node name="ThirdPersonCamera" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=441705713]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000002, 0, 0, 0)
+
+[node name="FirstPersonCamera" type="Camera3D" parent="CameraPivot" unique_id=1746195265]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
